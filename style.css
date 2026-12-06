@@ -1,14 +1,61 @@
-/* Shared look for jdcmdev's game pages: honey on deep meadow green, like Hive Whisper. */
+/*
+ * jdcmdev's site: one stylesheet, a neutral studio look by default, and a theme per game, chosen with a class on
+ * <body>: theme-hive (Hive Whisper: honey on meadow green) or theme-ink (Ink Troopers: paint on warm paper).
+ * Each theme only sets the colour variables (and a few touches); the layout is shared.
+ */
 :root {
+  --bg: #f5f4f0;
+  --bg-image: none;
+  --text: #1f2330;
+  --muted: #5c6273;
+  --heading: #1f2330;
+  --subheading: #3d4a9e;
+  --link: #3d4a9e;
+  --link-hover: #1f2a78;
+  --card: #ffffff;
+  --line: rgba(31, 35, 48, 0.12);
+  --highlight: #3d4a9e;
+  --shadow: 0 4px 18px rgba(31, 35, 48, 0.07);
+}
+
+/* Hive Whisper: honey on deep meadow green. */
+body.theme-hive {
   --bg: #0f1c0b;
-  --bg2: #1b3012;
-  --card: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.14);
+  --bg-image: radial-gradient(1200px 700px at 15% -10%, #2d4a1a 0%, transparent 60%), linear-gradient(#1b3012, #0f1c0b);
   --text: #fbf6e8;
   --muted: #c9d2bd;
-  --honey: #ffc338;
-  --honey-light: #ffe08a;
+  --heading: #ffc338;
+  --subheading: #ffe08a;
+  --link: #ffc338;
+  --link-hover: #ffe08a;
+  --card: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.14);
+  --highlight: rgba(255, 195, 56, 0.55);
+  --shadow: none;
 }
+
+/* Ink Troopers: glossy team paint on warm paper with the game's faint dot grid. */
+body.theme-ink {
+  --bg: #f6f1e4;
+  --bg-image: radial-gradient(rgba(35, 37, 74, 0.09) 1.6px, transparent 1.8px);
+  --text: #23254a;
+  --muted: #6b6e8c;
+  --heading: #23254a;
+  --subheading: #2a8cff;
+  --link: #2a8cff;
+  --link-hover: #ff5473;
+  --card: #ffffff;
+  --line: rgba(35, 37, 74, 0.1);
+  --highlight: #2a8cff;
+  --shadow: 0 6px 0 rgba(35, 37, 74, 0.08), 0 10px 26px rgba(35, 37, 74, 0.08);
+}
+body.theme-ink { background-size: 28px 28px; }
+/* The game's section titles sit on a coral paint swash. */
+body.theme-ink h1 {
+  display: inline;
+  background: linear-gradient(transparent 62%, rgba(255, 84, 115, 0.35) 62%, rgba(255, 84, 115, 0.35) 92%, transparent 92%);
+}
+body.theme-ink .card.highlight { border-width: 3px; }
 
 * { box-sizing: border-box; }
 
@@ -17,7 +64,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(1200px 700px at 15% -10%, #2d4a1a 0%, transparent 60%), linear-gradient(var(--bg2), var(--bg));
+  background-color: var(--bg);
+  background-image: var(--bg-image);
   background-attachment: fixed;
   color: var(--text);
   font: 400 18px/1.6 "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -34,23 +82,25 @@ h1 {
   font-weight: 700;
   font-size: clamp(36px, 8vw, 52px);
   line-height: 1.1;
-  color: var(--honey);
+  color: var(--heading);
 }
 
 h2 {
   margin: 1.6em 0 0.3em;
   font-weight: 600;
   font-size: 22px;
-  color: var(--honey-light);
+  color: var(--subheading);
 }
 
 p { margin: 0.4em 0 0.8em; }
+main ul { margin: 0.4em 0 0.8em; padding-left: 1.3em; }
+main li { margin: 0 0 0.5em; }
 
-a { color: var(--honey); }
-a:hover { color: var(--honey-light); }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
 
 .eyebrow {
-  margin: 0;
+  margin: 0 0 0.3em;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -67,22 +117,17 @@ a:hover { color: var(--honey-light); }
   border-radius: 20px;
   padding: 6px 22px 12px;
   margin: 24px 0;
+  box-shadow: var(--shadow);
 }
-.card.highlight { border-color: rgba(255, 195, 56, 0.55); }
+.card.highlight { border-color: var(--highlight); }
 .card h2 { margin-top: 0.8em; }
 
+/* The homepage's list of games: each card carries a stripe in its game's colours. */
 .games { list-style: none; padding: 0; margin: 20px 0; }
 .games li { margin: 0 0 14px; }
-.games a.game {
-  display: block;
-  text-decoration: none;
-  color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 16px 22px;
-}
-.games a.game:hover { border-color: rgba(255, 195, 56, 0.55); }
-.games strong { color: var(--honey); font-weight: 600; font-size: 22px; }
+.games .game { padding: 16px 22px 10px; border-left-width: 8px; }
+.games .game.hive { border-left-color: #ffc338; }
+.games .game.ink { border-left-color: #2a8cff; }
+.games strong { color: var(--heading); font-weight: 600; font-size: 22px; }
 .games span { display: block; color: var(--muted); }
 .links { margin-top: 6px; font-size: 16px; }
